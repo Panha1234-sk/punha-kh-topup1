@@ -1,0 +1,333 @@
+{
+  "entities": {
+    "Package": {
+      "title": "Package",
+      "description": "A top-up package item belonging to a supported game.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gameId": {
+          "type": "string",
+          "enum": ["mlbb", "freefire", "pubg", "hok"]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "bonus": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "priceUsd": {
+          "type": "number"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["currency", "pass"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "gameId", "label", "priceUsd", "category", "active", "sortOrder", "updatedAt"]
+    },
+    "Promo": {
+      "title": "Promo",
+      "description": "Promotional banner displayed on the storefront carousel.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "image": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "altKm": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "altEn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "targetGameId": {
+          "type": "string",
+          "enum": ["mlbb", "freefire", "pubg", "hok"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "image", "altKm", "altEn", "active", "sortOrder", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Storefront configuration for branding, text, KHQR merchant details, and Telegram contact.",
+      "type": "object",
+      "properties": {
+        "siteName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "heroBadgeKm": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "heroBadgeEn": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "heroTitleKm": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "heroTitleEn": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "announcementKm": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "announcementEn": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "footerNoteKm": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "footerNoteEn": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "merchantName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "khqrAccount": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "khqrCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "telegramHandle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "exchangeRateKhr": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["merchantName", "khqrAccount", "khqrCity", "telegramHandle", "exchangeRateKhr", "updatedAt"]
+    },
+    "AdminCostItem": {
+      "title": "AdminCostItem",
+      "description": "Admin-only wholesale supplier cost per package for private margin tracking.",
+      "type": "object",
+      "properties": {
+        "packageId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "costUsd": {
+          "type": "number"
+        },
+        "supplierName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["packageId", "costUsd", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer top-up order record with payment status and player account ID.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 24,
+          "pattern": "^PN-[0-9]{6}$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128
+        },
+        "gameId": {
+          "type": "string",
+          "enum": ["mlbb", "freefire", "pubg", "hok"]
+        },
+        "gameName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 20,
+          "pattern": "^[0-9]{5,20}$"
+        },
+        "zoneId": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "packageId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "packageLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "priceUsd": {
+          "type": "number"
+        },
+        "priceKhr": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "paymentRef": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending_payment", "verifying", "completed", "cancelled"]
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "ownerUid",
+        "gameId",
+        "gameName",
+        "userId",
+        "packageId",
+        "packageLabel",
+        "priceUsd",
+        "priceKhr",
+        "paymentMethod",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized store administrator document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/packages/{packageId}": {
+      "schema": { "$ref": "#/entities/Package" },
+      "description": "Top-up packages catalog managed by admins and read by storefront visitors."
+    },
+    "/promos/{promoId}": {
+      "schema": { "$ref": "#/entities/Promo" },
+      "description": "Promotional banner slides managed by admins and displayed on the homepage."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Storefront branding, copy, and KHQR merchant settings."
+    },
+    "/adminConfig/{packageId}": {
+      "schema": { "$ref": "#/entities/AdminCostItem" },
+      "description": "Private wholesale supplier costs accessible only to admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Game top-up orders submitted by customers and fulfilled by admins."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Store administrator access records."
+    }
+  }
+}

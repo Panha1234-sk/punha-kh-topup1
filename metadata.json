@@ -1,0 +1,6 @@
+{
+  "name": "PuNha TopUp — @PuNha_KH",
+  "description": "សេវាកម្មបញ្ចូលពេជ្រហ្គេម Mobile Legends, Free Fire, PUBG Mobile និង Honor of Kings រហ័ស សុវត្ថិភាព តាមរយៈ @PuNha_KH (https://t.me/PuNha_KH)។",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

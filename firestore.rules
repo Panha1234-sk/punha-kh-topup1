@@ -1,0 +1,217 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 2 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'venpanha561@gmail.com'
+      );
+    }
+
+    function isValidPackage(data, packageId) {
+      return data.keys().hasAll(['id', 'gameId', 'label', 'priceUsd', 'category', 'active', 'sortOrder', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'gameId', 'label', 'bonus', 'note', 'priceUsd', 'category', 'active', 'sortOrder', 'updatedAt'])
+        && data.id is string && data.id == packageId
+        && data.gameId in ['mlbb', 'freefire', 'pubg', 'hok']
+        && data.label is string && data.label.size() >= 2 && data.label.size() <= 80
+        && (!('bonus' in data) || (data.bonus is string && data.bonus.size() <= 40))
+        && (!('note' in data) || (data.note is string && data.note.size() <= 60))
+        && data.priceUsd is number && data.priceUsd > 0 && data.priceUsd <= 5000
+        && data.category in ['currency', 'pass']
+        && data.active is bool
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidPromo(data, promoId) {
+      return data.keys().hasAll(['id', 'image', 'altKm', 'altEn', 'active', 'sortOrder', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'image', 'altKm', 'altEn', 'targetGameId', 'active', 'sortOrder', 'updatedAt'])
+        && data.id is string && data.id == promoId
+        && data.image is string && data.image.size() >= 5 && data.image.size() <= 300
+        && data.altKm is string && data.altKm.size() >= 2 && data.altKm.size() <= 160
+        && data.altEn is string && data.altEn.size() >= 2 && data.altEn.size() <= 160
+        && (!('targetGameId' in data) || data.targetGameId in ['mlbb', 'freefire', 'pubg', 'hok'])
+        && data.active is bool
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 100
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidSettings(data) {
+      return data.keys().hasAll(['merchantName', 'khqrAccount', 'khqrCity', 'telegramHandle', 'exchangeRateKhr', 'updatedAt'])
+        && data.keys().hasOnly([
+          'siteName',
+          'heroBadgeKm',
+          'heroBadgeEn',
+          'heroTitleKm',
+          'heroTitleEn',
+          'announcementKm',
+          'announcementEn',
+          'footerNoteKm',
+          'footerNoteEn',
+          'merchantName',
+          'khqrAccount',
+          'khqrCity',
+          'telegramHandle',
+          'exchangeRateKhr',
+          'updatedAt'
+        ])
+        && (!('siteName' in data) || (data.siteName is string && data.siteName.size() >= 2 && data.siteName.size() <= 40))
+        && (!('heroBadgeKm' in data) || (data.heroBadgeKm is string && data.heroBadgeKm.size() <= 120))
+        && (!('heroBadgeEn' in data) || (data.heroBadgeEn is string && data.heroBadgeEn.size() <= 120))
+        && (!('heroTitleKm' in data) || (data.heroTitleKm is string && data.heroTitleKm.size() <= 120))
+        && (!('heroTitleEn' in data) || (data.heroTitleEn is string && data.heroTitleEn.size() <= 120))
+        && (!('announcementKm' in data) || (data.announcementKm is string && data.announcementKm.size() <= 200))
+        && (!('announcementEn' in data) || (data.announcementEn is string && data.announcementEn.size() <= 200))
+        && (!('footerNoteKm' in data) || (data.footerNoteKm is string && data.footerNoteKm.size() <= 160))
+        && (!('footerNoteEn' in data) || (data.footerNoteEn is string && data.footerNoteEn.size() <= 160))
+        && data.merchantName is string && data.merchantName.size() >= 2 && data.merchantName.size() <= 60
+        && data.khqrAccount is string && data.khqrAccount.size() >= 3 && data.khqrAccount.size() <= 80
+        && data.khqrCity is string && data.khqrCity.size() >= 2 && data.khqrCity.size() <= 40
+        && data.telegramHandle is string && data.telegramHandle.size() >= 2 && data.telegramHandle.size() <= 40
+        && data.exchangeRateKhr is number && data.exchangeRateKhr >= 3500 && data.exchangeRateKhr <= 5000
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidAdminCostItem(data, packageId) {
+      return data.keys().hasAll(['packageId', 'costUsd', 'updatedAt'])
+        && data.keys().hasOnly(['packageId', 'costUsd', 'supplierName', 'updatedAt'])
+        && data.packageId is string && data.packageId == packageId
+        && data.costUsd is number && data.costUsd > 0 && data.costUsd <= 5000
+        && (!('supplierName' in data) || (data.supplierName is string && data.supplierName.size() <= 60))
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidOrder(data, orderId) {
+      return data.keys().hasAll(['orderId', 'ownerUid', 'gameId', 'gameName', 'userId', 'packageId', 'packageLabel', 'priceUsd', 'priceKhr', 'paymentMethod', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['orderId', 'ownerUid', 'gameId', 'gameName', 'userId', 'zoneId', 'packageId', 'packageLabel', 'priceUsd', 'priceKhr', 'paymentMethod', 'paymentRef', 'status', 'adminNote', 'createdAt', 'updatedAt'])
+        && data.orderId is string && data.orderId == orderId && data.orderId.matches('^PN-[0-9]{6}$')
+        && data.ownerUid is string && data.ownerUid.size() >= 3 && data.ownerUid.size() <= 128
+        && data.gameId in ['mlbb', 'freefire', 'pubg', 'hok']
+        && data.gameName is string && data.gameName.size() >= 2 && data.gameName.size() <= 80
+        && data.userId is string && data.userId.matches('^[0-9]{5,20}$')
+        && (!('zoneId' in data) || (data.zoneId is string && data.zoneId.size() <= 10))
+        && data.packageId is string && data.packageId.size() >= 2 && data.packageId.size() <= 64
+        && data.packageLabel is string && data.packageLabel.size() >= 2 && data.packageLabel.size() <= 80
+        && data.priceUsd is number && data.priceUsd > 0 && data.priceUsd <= 5000
+        && data.priceKhr is number && data.priceKhr > 0 && data.priceKhr <= 25000000
+        && data.paymentMethod is string && data.paymentMethod.size() >= 2 && data.paymentMethod.size() <= 40
+        && (!('paymentRef' in data) || (data.paymentRef is string && data.paymentRef.size() <= 40))
+        && data.status in ['pending_payment', 'verifying', 'completed', 'cancelled']
+        && (!('adminNote' in data) || (data.adminNote is string && data.adminNote.size() <= 160))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminDoc(data, uid) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'createdAt'])
+        && data.uid is string && data.uid == uid
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 120
+        && data.createdAt is timestamp && data.createdAt == request.time;
+    }
+
+    match /test/connection {
+      allow get: if true;
+    }
+
+    match /packages/{packageId} {
+      allow get: if isValidId(packageId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(packageId) && isValidPackage(incoming(), packageId);
+      allow update: if isAdmin() && isValidId(packageId) && isValidPackage(incoming(), packageId);
+      allow delete: if isAdmin() && isValidId(packageId);
+    }
+
+    match /promos/{promoId} {
+      allow get: if isValidId(promoId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(promoId) && isValidPromo(incoming(), promoId);
+      allow update: if isAdmin() && isValidId(promoId) && isValidPromo(incoming(), promoId);
+      allow delete: if isAdmin() && isValidId(promoId);
+    }
+
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(settingId) && isValidSettings(incoming());
+      allow update: if isAdmin() && isValidId(settingId) && isValidSettings(incoming());
+      allow delete: if false;
+    }
+
+    match /adminConfig/{packageId} {
+      allow get: if isAdmin() && isValidId(packageId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(packageId) && isValidAdminCostItem(incoming(), packageId);
+      allow update: if isAdmin() && isValidId(packageId) && isValidAdminCostItem(incoming(), packageId);
+      allow delete: if isAdmin() && isValidId(packageId);
+    }
+
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId);
+      allow list: if isAdmin() || (isVerified() && existing().ownerUid == request.auth.uid);
+      allow create: if isValidId(orderId)
+        && isValidOrder(incoming(), orderId)
+        && incoming().status == 'pending_payment'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && !('adminNote' in incoming())
+        && (
+          (isVerified() && incoming().ownerUid == request.auth.uid) ||
+          (!isSignedIn() && incoming().ownerUid == 'guest')
+        )
+        && (
+          !exists(/databases/$(database)/documents/packages/$(incoming().packageId)) ||
+          get(/databases/$(database)/documents/packages/$(incoming().packageId)).data.priceUsd == incoming().priceUsd
+        );
+      allow update: if isValidId(orderId)
+        && isValidOrder(incoming(), orderId)
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt'])) ||
+          (
+            existing().status == 'pending_payment'
+            && incoming().status == 'verifying'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'paymentRef', 'updatedAt'])
+            && (
+              (isVerified() && existing().ownerUid == request.auth.uid) ||
+              (!isSignedIn() && existing().ownerUid == 'guest')
+            )
+          )
+        );
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    match /admins/{uid} {
+      allow get: if isVerified() && isValidId(uid) && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(uid) && isValidAdminDoc(incoming(), uid);
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(uid);
+    }
+  }
+}

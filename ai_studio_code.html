@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PuNha KH — ហាងបញ្ចូលពេជ្រហ្គេមលឿនរហ័ស ២៤/៧</title>
+  <meta name="description" content="សេវាកម្មបញ្ចូលពេជ្រ MLBB, Free Fire, PUBG Mobile និង Honor of Kings ២៤/៧ ដោយ @PuNha_KH តាមរយៈ Bakong KHQR។" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #070B14;
+      color: #F1F5F9;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#070B14]/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-extrabold text-lg shadow-lg shadow-emerald-500/20">
+          PK
+        </div>
+        <div>
+          <div class="font-bold text-base tracking-tight text-white">PuNha KH</div>
+          <div class="text-xs text-emerald-400">@PuNha_KH • 24/7 Instant</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnOrders" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-slate-200 transition">
+          ប្រវត្តិ (<span id="orderCount">0</span>)
+        </button>
+        <button id="btnLang" class="px-3 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-xs font-bold text-emerald-300 transition">
+          EN
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <!-- Hero -->
+    <section class="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-[#0C1322] to-emerald-950/30 p-5 sm:p-7">
+      <div class="inline-block px-3 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-3" data-i18n="heroBadge">
+        សេវាកម្មបញ្ចូលពេជ្រហ្គេម ២៤ ម៉ោង • តម្លៃសមរម្យ
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white leading-snug" data-i18n="heroTitle">
+        បញ្ចូលពេជ្រហ្គេមភ្លាមៗ ដោយសុវត្ថិភាពជាមួយ PuNha KH
+      </h1>
+      <p class="text-sm text-slate-300 mt-2 max-w-2xl" data-i18n="heroSub">
+        ជ្រើសរើសហ្គេម បញ្ចូលលេខ ID ហ្គេមរបស់អ្នក ស្កេនបង់តាម Bakong KHQR (ven_panha@bkrt) រួចផ្ញើការបញ្ជាទិញទៅ Telegram ភ្លាមៗ។
+      </p>
+    </section>
+
+    <!-- Game Selector -->
+    <section>
+      <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3" data-i18n="step1">
+        ១. ជ្រើសរើសហ្គេម
+      </h2>
+      <div id="gameGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- Order Workspace -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left: Account ID + Packages -->
+      <div class="lg:col-span-8 space-y-5">
+        <!-- Player ID Card -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-white" data-i18n="step2">២. បញ្ចូលគណនីហ្គេម</h3>
+            <span id="activeGameBadge" class="text-xs font-semibold text-emerald-400"></span>
+          </div>
+
+          <div id="savedChipsWrap" class="hidden space-y-1.5">
+            <div class="text-xs text-slate-400" data-i18n="savedIdsLabel">ID ដែលធ្លាប់ប្រើ (ចុចដើម្បីបំពេញ)៖</div>
+            <div id="savedChips" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div id="userIdCol" class="sm:col-span-2">
+              <label id="userIdLabel" class="block text-xs font-medium text-slate-300 mb-1.5"></label>
+              <input id="inputUserId" type="text" inputmode="numeric" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none" />
+            </div>
+            <div id="zoneIdCol">
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Zone ID</label>
+              <input id="inputZoneId" type="text" inputmode="numeric" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none" />
+            </div>
+          </div>
+          <p id="idHint" class="text-xs text-slate-400"></p>
+        </div>
+
+        <!-- Package Grid -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-white" data-i18n="step3">៣. ជ្រើសរើសកញ្ចប់</h3>
+            <div class="flex gap-1.5 text-xs">
+              <button data-cat="all" class="cat-btn px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold">All</button>
+              <button data-cat="currency" class="cat-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-semibold">Diamonds / UC</button>
+              <button data-cat="pass" class="cat-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-semibold">Pass</button>
+            </div>
+          </div>
+          <div id="pkgGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Right: Checkout Summary -->
+      <aside class="lg:col-span-4 rounded-2xl border border-slate-800 bg-slate-900/90 p-5 space-y-4 lg:sticky lg:top-20">
+        <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3" data-i18n="summaryTitle">
+          សង្ខេបការបញ្ជាទិញ
+        </h3>
+
+        <div class="space-y-2.5 text-sm">
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-400" data-i18n="lblGame">ហ្គេម</span>
+            <span id="sumGame" class="font-semibold text-white text-right"></span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-400" data-i18n="lblId">លេខ ID</span>
+            <span id="sumId" class="font-semibold text-slate-200 text-right tabular-nums">—</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-400" data-i18n="lblPkg">កញ្ចប់</span>
+            <span id="sumPkg" class="font-semibold text-emerald-300 text-right">—</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 flex items-baseline justify-between">
+          <span class="text-xs font-semibold text-slate-400" data-i18n="lblTotal">សរុប</span>
+          <div class="text-right tabular-nums">
+            <div id="sumUsd" class="text-2xl font-extrabold text-amber-400">$0.00</div>
+            <div id="sumKhr" class="text-xs text-slate-400">0 ៛</div>
+          </div>
+        </div>
+
+        <div id="formErr" class="hidden rounded-lg bg-rose-500/15 border border-rose-500/40 px-3 py-2 text-xs text-rose-200"></div>
+
+        <button id="btnPayKhqr" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-emerald-500/20" data-i18n="btnKhqr">
+          បង្កើត QR Bakong KHQR
+        </button>
+
+        <button id="btnDirectTg" class="w-full py-2.5 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-800 text-slate-100 font-semibold text-xs transition" data-i18n="btnTg">
+          បញ្ជាទិញផ្ទាល់តាម Telegram @PuNha_KH
+        </button>
+
+        <div class="text-[11px] text-slate-400 text-center">
+          Bakong ID: <span class="text-slate-200 font-semibold">ven_panha@bkrt</span>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-5 px-4 text-center text-xs text-slate-400">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>© 2026 PuNha KH • @PuNha_KH</span>
+      <a href="https://t.me/PuNha_KH" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">
+        Telegram: https://t.me/PuNha_KH
+      </a>
+    </div>
+  </footer>
+
+  <!-- KHQR Payment Modal -->
+  <div id="khqrModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl border border-slate-700 bg-slate-900 p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-rose-400">Bakong KHQR</div>
+          <div id="modalOrderId" class="text-sm font-bold text-white tabular-nums"></div>
+        </div>
+        <button id="btnCloseModal" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
+      </div>
+
+      <div class="rounded-2xl bg-white p-4 text-center space-y-2">
+        <div class="text-xs font-bold text-rose-600 tracking-wide">KHQR • PuNha KH</div>
+        <div id="qrBox" class="flex items-center justify-center min-h-[220px]"></div>
+        <div id="modalAmount" class="text-lg font-extrabold text-slate-900 tabular-nums"></div>
+        <div class="text-[11px] text-slate-500">Account: ven_panha@bkrt</div>
+      </div>
+
+      <p class="text-xs text-slate-300 text-center" data-i18n="modalNote">
+        សូមស្កេន QR ខាងលើដោយ ABA / ACLEDA / Bakong រួចចុចប៊ូតុងខាងក្រោមដើម្បីផ្ញើវិក្កយបត្រទៅ Telegram។
+      </p>
+
+      <a id="modalTgLink" href="#" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition" data-i18n="modalSendTg">
+        ផ្ញើការបញ្ជាទិញទៅ @PuNha_KH
+      </a>
+    </div>
+  </div>
+
+  <!-- Order History Modal -->
+  <div id="historyModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-5 space-y-4 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-bold text-white" data-i18n="historyTitle">ប្រវត្តិការបញ្ជាទិញលើឧបករណ៍នេះ</h3>
+        <button id="btnCloseHistory" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
+      </div>
+      <div id="historyList" class="overflow-y-auto space-y-2.5 text-sm flex-1"></div>
+    </div>
+  </div>
+
+  <script>
+    const KHQR_ACCOUNT = 'ven_panha@bkrt';
+    const TELEGRAM_BASE = 'https://t.me/PuNha_KH';
+    const EXCHANGE_RATE = 4100;
+    const STORAGE_IDS = 'punha_saved_ids_static_v1';
+    const STORAGE_ORDERS = 'punha_orders_static_v1';
+
+    const GAMES = [
+      {
+        id: 'mlbb', name: 'Mobile Legends', publisher: 'Moonton', color: 'from-blue-500 to-indigo-600',
+        requiresZone: true, idLabelKm: 'User ID', idLabelEn: 'User ID',
+        idPlaceholder: '123456789', zonePlaceholder: '1234',
+        hintKm: 'ចុចលើ Avatar ក្នុងហ្គេម ដើម្បីមើល User ID និង (Zone ID)',
+        hintEn: 'Tap your in-game Avatar to view User ID and (Zone ID).',
+        packages: [
+          { id: 'mlbb-wp', label: 'Weekly Diamond Pass', priceUsd: 1.79, cat: 'pass', note: '220 Diamonds' },
+          { id: 'mlbb-twilight', label: 'Twilight Pass', priceUsd: 8.99, cat: 'pass', note: 'Instant unlock' },
+          { id: 'mlbb-86', label: '86 Diamonds', bonus: '78 + 8', priceUsd: 1.45, cat: 'currency' },
+          { id: 'mlbb-172', label: '172 Diamonds', bonus: '156 + 16', priceUsd: 2.85, cat: 'currency' },
+          { id: 'mlbb-257', label: '257 Diamonds', bonus: '234 + 23', priceUsd: 4.19, cat: 'currency' },
+          { id: 'mlbb-344', label: '344 Diamonds', bonus: '312 + 32', priceUsd: 5.59, cat: 'currency' },
+          { id: 'mlbb-514', label: '514 Diamonds', bonus: '468 + 46', priceUsd: 8.29, cat: 'currency' },
+          { id: 'mlbb-706', label: '706 Diamonds', bonus: '625 + 81', priceUsd: 11.2, cat: 'currency' },
+          { id: 'mlbb-1050', label: '1,050 Diamonds', bonus: '937 + 113', priceUsd: 16.5, cat: 'currency' },
+          { id: 'mlbb-2195', label: '2,195 Diamonds', bonus: '1,860 + 335', priceUsd: 32.9, cat: 'currency' }
+        ]
+      },
+      {
+        id: 'freefire', name: 'Free Fire', publisher: 'Garena', color: 'from-amber-500 to-orange-600',
+        requiresZone: false, idLabelKm: 'Player UID', idLabelEn: 'Player UID',
+        idPlaceholder: '1928374650',
+        hintKm: 'ចូល Profile ក្នុងហ្គេម ហើយចម្លងលេខ UID របស់អ្នក',
+        hintEn: 'Open your in-game profile to copy your Player UID.',
+        packages: [
+          { id: 'ff-weekly', label: 'Weekly Membership', priceUsd: 1.79, cat: 'pass', note: '450 Diamonds' },
+          { id: 'ff-monthly', label: 'Monthly Membership', priceUsd: 8.49, cat: 'pass', note: '2,600 Diamonds' },
+          { id: 'ff-100', label: '100 Diamonds', bonus: '100 + 10', priceUsd: 0.99, cat: 'currency' },
+          { id: 'ff-310', label: '310 Diamonds', bonus: '310 + 31', priceUsd: 2.89, cat: 'currency' },
+          { id: 'ff-520', label: '520 Diamonds', bonus: '520 + 52', priceUsd: 4.79, cat: 'currency' },
+          { id: 'ff-1060', label: '1,060 Diamonds', bonus: '1,060 + 106', priceUsd: 9.59, cat: 'currency' },
+          { id: 'ff-2180', label: '2,180 Diamonds', bonus: '2,180 + 218', priceUsd: 18.9, cat: 'currency' },
+          { id: 'ff-5600', label: '5,600 Diamonds', bonus: '5,600 + 560', priceUsd: 46.5, cat: 'currency' }
+        ]
+      },
+      {
+        id: 'pubg', name: 'PUBG Mobile', publisher: 'Krafton', color: 'from-yellow-400 to-amber-600',
+        requiresZone: false, idLabelKm: 'Character ID', idLabelEn: 'Character ID',
+        idPlaceholder: '5142839012',
+        hintKm: 'បើក Profile ផ្នែកខាងលើឆ្វេង ដើម្បីមើល Character ID',
+        hintEn: 'Open your top-left profile page to locate your Character ID.',
+        packages: [
+          { id: 'pubg-60', label: '60 UC', priceUsd: 0.99, cat: 'currency' },
+          { id: 'pubg-325', label: '325 UC', bonus: '300 + 25', priceUsd: 4.89, cat: 'currency' },
+          { id: 'pubg-660', label: '660 UC', bonus: '600 + 60', priceUsd: 9.69, cat: 'currency' },
+          { id: 'pubg-1800', label: '1,800 UC', bonus: '1,500 + 300', priceUsd: 23.9, cat: 'currency' },
+          { id: 'pubg-3850', label: '3,850 UC', bonus: '3,000 + 850', priceUsd: 47.5, cat: 'currency' },
+          { id: 'pubg-8100', label: '8,100 UC', bonus: '6,000 + 2,100', priceUsd: 93.9, cat: 'currency' }
+        ]
+      },
+      {
+        id: 'hok', name: 'Honor of Kings', publisher: 'TiMi Studio', color: 'from-cyan-400 to-teal-600',
+        requiresZone: false, idLabelKm: 'Player UID', idLabelEn: 'Player UID',
+        idPlaceholder: '4029183746501',
+        hintKm: 'ចុច Avatar -> Settings ដើម្បីចម្លង Player UID',
+        hintEn: 'Open Avatar -> Settings to copy your Player UID.',
+        packages: [
+          { id: 'hok-wc', label: 'Weekly Card', priceUsd: 0.99, cat: 'pass', note: 'Daily tokens' },
+          { id: 'hok-wc-plus', label: 'Weekly Card Plus', priceUsd: 2.89, cat: 'pass', note: 'Bonus tokens' },
+          { id: 'hok-80', label: '80 Tokens', priceUsd: 0.99, cat: 'currency' },
+          { id: 'hok-240', label: '240 Tokens', priceUsd: 2.89, cat: 'currency' },
+          { id: 'hok-400', label: '400 Tokens', priceUsd: 4.79, cat: 'currency' },
+          { id: 'hok-800', label: '800 Tokens', bonus: '800 + 30', priceUsd: 9.59, cat: 'currency' },
+          { id: 'hok-1200', label: '1,200 Tokens', bonus: '1,200 + 45', priceUsd: 14.3, cat: 'currency' },
+          { id: 'hok-2400', label: '2,400 Tokens', bonus: '2,400 + 108', priceUsd: 28.5, cat: 'currency' }
+        ]
+      }
+    ];
+
+    const I18N = {
+      km: {
+        heroBadge: 'សេវាកម្មបញ្ចូលពេជ្រហ្គេម ២៤ ម៉ោង • តម្លៃសមរម្យ',
+        heroTitle: 'បញ្ចូលពេជ្រហ្គេមភ្លាមៗ ដោយសុវត្ថិភាពជាមួយ PuNha KH',
+        heroSub: 'ជ្រើសរើសហ្គេម បញ្ចូលលេខ ID ហ្គេម ស្កេនបង់តាម Bakong KHQR (ven_panha@bkrt) រួចផ្ញើការបញ្ជាទិញទៅ Telegram ភ្លាមៗ។',
+        step1: '១. ជ្រើសរើសហ្គេម',
+        step2: '២. បញ្ចូលគណនីហ្គេម',
+        step3: '៣. ជ្រើសរើសកញ្ចប់',
+        savedIdsLabel: 'ID ដែលធ្លាប់ប្រើ (ចុចដើម្បីបំពេញ)៖',
+        summaryTitle: 'សង្ខេបការបញ្ជាទិញ',
+        lblGame: 'ហ្គេម', lblId: 'លេខ ID', lblPkg: 'កញ្ចប់', lblTotal: 'សរុប',
+        btnKhqr: 'បង្កើត QR Bakong KHQR',
+        btnTg: 'បញ្ជាទិញផ្ទាល់តាម Telegram @PuNha_KH',
+        modalNote: 'សូមស្កេន QR ខាងលើដោយ ABA / ACLEDA / Bakong រួចចុចប៊ូតុងខាងក្រោមដើម្បីផ្ញើវិក្កយបត្រទៅ Telegram។',
+        modalSendTg: 'ផ្ញើការបញ្ជាទិញទៅ @PuNha_KH',
+        historyTitle: 'ប្រវត្តិការបញ្ជាទិញលើឧបករណ៍នេះ',
+        errId: 'សូមបញ្ចូល User ID / Player UID ឱ្យបានត្រឹមត្រូវ។',
+        errZone: 'សូមបញ្ចូល Zone ID របស់ Mobile Legends។',
+        errPkg: 'សូមជ្រើសរើសកញ្ចប់ជាមុនសិន។',
+        emptyHistory: 'មិនទាន់មានប្រវត្តិការបញ្ជាទិញនៅឡើយទេ។'
+      },
+      en: {
+        heroBadge: '24/7 Instant Game Top-Up • Best Local Rates',
+        heroTitle: 'Instant & Trusted Game Top-Up with PuNha KH',
+        heroSub: 'Select a game, enter your Player ID, pay via Bakong KHQR (ven_panha@bkrt), and send your order to Telegram.',
+        step1: '1. Select Game',
+        step2: '2. Enter Game Account',
+        step3: '3. Select Package',
+        savedIdsLabel: 'Remembered IDs (tap to fill):',
+        summaryTitle: 'Order Summary',
+        lblGame: 'Game', lblId: 'Account ID', lblPkg: 'Package', lblTotal: 'Total',
+        btnKhqr: 'Generate Bakong KHQR',
+        btnTg: 'Order Directly on Telegram @PuNha_KH',
+        modalNote: 'Scan the QR code with ABA, ACLEDA, or Bakong App, then tap below to confirm on Telegram.',
+        modalSendTg: 'Send Order to @PuNha_KH',
+        historyTitle: 'Order History on This Device',
+        errId: 'Please enter a valid User ID / Player UID.',
+        errZone: 'Please enter your Mobile Legends Zone ID.',
+        errPkg: 'Please select a package first.',
+        emptyHistory: 'No orders yet on this device.'
+      }
+    };
+
+    let lang = 'km';
+    let activeGameId = 'mlbb';
+    let activeCat = 'all';
+    let selectedPkgId = GAMES[0].packages[0].id;
+
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    const formatKhr = (usd) => `${(Math.round((usd * EXCHANGE_RATE) / 100) * 100).toLocaleString('en-US')} ៛`;
+
+    function getSavedIds() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_IDS) || '[]'); } catch { return []; }
+    }
+    function savePlayerId(gameId, userId, zoneId) {
+      const list = getSavedIds().filter((x) => !(x.gameId === gameId && x.userId === userId && (x.zoneId || '') === (zoneId || '')));
+      list.unshift({ gameId, userId, zoneId: zoneId || '' });
+      localStorage.setItem(STORAGE_IDS, JSON.stringify(list.slice(0, 12)));
+    }
+    function getOrders() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_ORDERS) || '[]'); } catch { return []; }
+    }
+    function saveOrder(order) {
+      const list = getOrders();
+      list.unshift(order);
+      localStorage.setItem(STORAGE_ORDERS, JSON.stringify(list.slice(0, 30)));
+      document.getElementById('orderCount').textContent = String(list.length);
+    }
+
+    function tlv(tag, val) {
+      return `${tag}${String(val.length).padStart(2, '0')}${val}`;
+    }
+    function crc16(input) {
+      let crc = 0xffff;
+      for (let i = 0; i < input.length; i++) {
+        crc ^= input.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+    function buildKhqr(amountUsd, orderId) {
+      const body =
+        tlv('00', '01') +
+        tlv('01', '12') +
+        tlv('29', tlv('00', KHQR_ACCOUNT)) +
+        tlv('52', '5999') +
+        tlv('53', '840') +
+        tlv('54', amountUsd.toFixed(2)) +
+        tlv('58', 'KH') +
+        tlv('59', 'PuNha KH') +
+        tlv('60', 'Phnom Penh') +
+        tlv('62', tlv('01', orderId.slice(0, 25))) +
+        '6304';
+      return `${body}${crc16(body)}`;
+    }
+
+    function getActiveGame() { return GAMES.find((g) => g.id === activeGameId) || GAMES[0]; }
+    function getSelectedPkg() { return getActiveGame().packages.find((p) => p.id === selectedPkgId); }
+
+    function renderTexts() {
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('btnLang').textContent = lang === 'km' ? 'EN' : 'ខ្មែរ';
+    }
+
+    function renderGames() {
+      const grid = document.getElementById('gameGrid');
+      grid.innerHTML = GAMES.map((g) => {
+        const active = g.id === activeGameId;
+        return `
+          <button onclick="selectGame('${g.id}')" class="text-left rounded-2xl p-3.5 border transition ${active ? 'border-emerald-400 bg-emerald-500/10 ring-1 ring-emerald-400/50' : 'border-slate-800 bg-slate-900/70 hover:border-slate-700'}">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${g.color} flex items-center justify-center text-white font-extrabold text-sm mb-2.5 shadow">
+              ${esc(g.name.slice(0, 2).toUpperCase())}
+            </div>
+            <div class="font-bold text-sm text-white leading-tight">${esc(g.name)}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${esc(g.publisher)}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderAccountSection() {
+      const g = getActiveGame();
+      document.getElementById('activeGameBadge').textContent = g.name;
+      document.getElementById('userIdLabel').textContent = lang === 'km' ? g.idLabelKm : g.idLabelEn;
+      document.getElementById('inputUserId').placeholder = g.idPlaceholder;
+      document.getElementById('inputZoneId').placeholder = g.zonePlaceholder || '';
+      document.getElementById('idHint').textContent = lang === 'km' ? g.hintKm : g.hintEn;
+
+      const zoneCol = document.getElementById('zoneIdCol');
+      const userCol = document.getElementById('userIdCol');
+      if (g.requiresZone) {
+        zoneCol.classList.remove('hidden');
+        userCol.classList.replace('sm:col-span-3', 'sm:col-span-2');
+      } else {
+        zoneCol.classList.add('hidden');
+        userCol.classList.replace('sm:col-span-2', 'sm:col-span-3');
+      }
+
+      const saved = getSavedIds().filter((x) => x.gameId === g.id);
+      const wrap = document.getElementById('savedChipsWrap');
+      const chips = document.getElementById('savedChips');
+      if (saved.length) {
+        wrap.classList.remove('hidden');
+        chips.innerHTML = saved.map((s) => `
+          <button type="button" onclick="fillSavedId('${esc(s.userId)}','${esc(s.zoneId)}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-emerald-300 tabular-nums">
+            ${esc(s.userId)}${s.zoneId ? ` (${esc(s.zoneId)})` : ''}
+          </button>
+        `).join('');
+        if (!document.getElementById('inputUserId').value) {
+          document.getElementById('inputUserId').value = saved[0].userId;
+          if (g.requiresZone) document.getElementById('inputZoneId').value = saved[0].zoneId || '';
+        }
+      } else {
+        wrap.classList.add('hidden');
+      }
+    }
+
+    function renderPackages() {
+      const g = getActiveGame();
+      const pkgs = activeCat === 'all' ? g.packages : g.packages.filter((p) => p.cat === activeCat);
+      document.getElementById('pkgGrid').innerHTML = pkgs.map((p) => {
+        const sel = p.id === selectedPkgId;
+        return `
+          <button onclick="selectPkg('${p.id}')" class="text-left rounded-xl p-3 border transition flex flex-col justify-between gap-2 ${sel ? 'border-emerald-400 bg-emerald-500/15 ring-1 ring-emerald-400/50' : 'border-slate-800 bg-slate-950/80 hover:border-slate-700'}">
+            <div>
+              <div class="font-bold text-sm text-white leading-snug">${esc(p.label)}</div>
+              ${p.bonus ? `<div class="text-[11px] text-emerald-400 mt-0.5">${esc(p.bonus)}</div>` : ''}
+              ${p.note ? `<div class="text-[11px] text-amber-300 mt-0.5">${esc(p.note)}</div>` : ''}
+            </div>
+            <div class="pt-1 border-t border-slate-800/80 tabular-nums">
+              <div class="text-sm font-extrabold text-amber-400">$${p.priceUsd.toFixed(2)}</div>
+              <div class="text-[11px] text-slate-400">${formatKhr(p.priceUsd)}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSummary() {
+      const g = getActiveGame();
+      const p = getSelectedPkg();
+      const uid = document.getElementById('inputUserId').value.trim();
+      const zid = document.getElementById('inputZoneId').value.trim();
+      document.getElementById('sumGame').textContent = g.name;
+      document.getElementById('sumId').textContent = uid ? (g.requiresZone && zid ? `${uid} (${zid})` : uid) : '—';
+      document.getElementById('sumPkg').textContent = p ? p.label : '—';
+      document.getElementById('sumUsd').textContent = p ? `$${p.priceUsd.toFixed(2)}` : '$0.00';
+      document.getElementById('sumKhr').textContent = p ? formatKhr(p.priceUsd) : '0 ៛';
+    }
+
+    window.selectGame = (id) => {
+      activeGameId = id;
+      activeCat = 'all';
+      document.getElementById('inputUserId').value = '';
+      document.getElementById('inputZoneId').value = '';
+      selectedPkgId = getActiveGame().packages[0].id;
+      document.querySelectorAll('.cat-btn').forEach((b) => {
+        const isAll = b.dataset.cat === 'all';
+        b.className = `cat-btn px-2.5 py-1 rounded-lg text-xs ${isAll ? 'bg-emerald-500 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300 font-semibold'}`;
+      });
+      renderGames(); renderAccountSection(); renderPackages(); renderSummary();
+    };
+
+    window.selectPkg = (id) => { selectedPkgId = id; renderPackages(); renderSummary(); };
+    window.fillSavedId = (uid, zid) => {
+      document.getElementById('inputUserId').value = uid;
+      document.getElementById('inputZoneId').value = zid || '';
+      renderSummary();
+    };
+
+    function validateOrder() {
+      const g = getActiveGame();
+      const p = getSelectedPkg();
+      const uid = document.getElementById('inputUserId').value.trim();
+      const zid = document.getElementById('inputZoneId').value.trim();
+      const errEl = document.getElementById('formErr');
+      const dict = I18N[lang];
+      let msg = '';
+      if (!uid || uid.length < 4) msg = dict.errId;
+      else if (g.requiresZone && (!zid || zid.length < 2)) msg = dict.errZone;
+      else if (!p) msg = dict.errPkg;
+
+      if (msg) {
+        errEl.textContent = msg;
+        errEl.classList.remove('hidden');
+        return null;
+      }
+      errEl.classList.add('hidden');
+      savePlayerId(g.id, uid, g.requiresZone ? zid : '');
+      renderAccountSection();
+
+      const orderId = 'PN-' + Math.floor(100000 + Math.random() * 900000);
+      const idLine = g.requiresZone ? `${uid} (${zid})` : uid;
+      const tgText = [
+        `New Top-Up Order — ${orderId}`,
+        `Game: ${g.name}`,
+        `Account ID: ${idLine}`,
+        `Package: ${p.label}`,
+        `Total: $${p.priceUsd.toFixed(2)} (${formatKhr(p.priceUsd)})`
+      ].join('\n');
+      const tgUrl = `${TELEGRAM_BASE}?text=${encodeURIComponent(tgText)}`;
+
+      saveOrder({
+        orderId, gameName: g.name, accountId: idLine, packageLabel: p.label,
+        priceUsd: p.priceUsd, createdAt: new Date().toLocaleString()
+      });
+
+      return { orderId, pkg: p, tgUrl };
+    }
+
+    document.getElementById('btnPayKhqr').addEventListener('click', async () => {
+      const data = validateOrder();
+      if (!data) return;
+      document.getElementById('modalOrderId').textContent = data.orderId;
+      document.getElementById('modalAmount').textContent = `$${data.pkg.priceUsd.toFixed(2)} • ${formatKhr(data.pkg.priceUsd)}`;
+      document.getElementById('modalTgLink').href = data.tgUrl;
+
+      const qrBox = document.getElementById('qrBox');
+      qrBox.innerHTML = '<span class="text-xs text-slate-500">Generating QR...</span>';
+      document.getElementById('khqrModal').classList.remove('hidden');
+
+      try {
+        const payload = buildKhqr(data.pkg.priceUsd, data.orderId);
+        const url = await QRCode.toDataURL(payload, { width: 240, margin: 1, color: { dark: '#0B0F17', light: '#FFFFFF' } });
+        qrBox.innerHTML = `<img src="${url}" alt="Bakong KHQR" class="w-56 h-56 mx-auto rounded-lg" />`;
+      } catch {
+        qrBox.innerHTML = `<div class="text-xs text-rose-600 p-3">QR unavailable offline. Transfer manually to: <b>${KHQR_ACCOUNT}</b></div>`;
+      }
+    });
+
+    document.getElementById('btnDirectTg').addEventListener('click', () => {
+      const data = validateOrder();
+      if (data) window.open(data.tgUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('btnCloseModal').addEventListener('click', () => {
+      document.getElementById('khqrModal').classList.add('hidden');
+    });
+
+    document.getElementById('btnOrders').addEventListener('click', () => {
+      const list = getOrders();
+      const el = document.getElementById('historyList');
+      el.innerHTML = list.length ? list.map((o) => `
+        <div class="rounded-xl border border-slate-800 bg-slate-950 p-3 space-y-1">
+          <div class="flex justify-between font-bold text-white">
+            <span>${esc(o.orderId)}</span>
+            <span class="text-amber-400">$${Number(o.priceUsd).toFixed(2)}</span>
+          </div>
+          <div class="text-xs text-slate-300">${esc(o.gameName)} — ${esc(o.packageLabel)}</div>
+          <div class="text-xs text-slate-400">ID: ${esc(o.accountId)} • ${esc(o.createdAt)}</div>
+        </div>
+      `).join('') : `<div class="text-center text-slate-400 py-8">${esc(I18N[lang].emptyHistory)}</div>`;
+      document.getElementById('historyModal').classList.remove('hidden');
+    });
+
+    document.getElementById('btnCloseHistory').addEventListener('click', () => {
+      document.getElementById('historyModal').classList.add('hidden');
+    });
+
+    document.getElementById('btnLang').addEventListener('click', () => {
+      lang = lang === 'km' ? 'en' : 'km';
+      renderTexts(); renderAccountSection(); renderSummary();
+    });
+
+    document.querySelectorAll('.cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach((b) => {
+          const active = b.dataset.cat === activeCat;
+          b.className = `cat-btn px-2.5 py-1 rounded-lg text-xs ${active ? 'bg-emerald-500 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300 font-semibold'}`;
+        });
+        renderPackages();
+      });
+    });
+
+    document.getElementById('inputUserId').addEventListener('input', renderSummary);
+    document.getElementById('inputZoneId').addEventListener('input', renderSummary);
+
+    document.getElementById('orderCount').textContent = String(getOrders().length);
+    renderTexts(); renderGames(); renderAccountSection(); renderPackages(); renderSummary();
+  </script>
+</body>
+</html>

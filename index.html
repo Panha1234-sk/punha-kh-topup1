@@ -1,30 +1,175 @@
 <!doctype html>
 <html lang="km">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PuNha KH — @PuNha_KH | បញ្ចូលពេជ្រហ្គេមរហ័ស</title>
-    <meta
-      name="description"
-      content="PuNha KH — សេវាកម្មបញ្ចូលពេជ្រហ្គេម Mobile Legends, Free Fire, PUBG Mobile និង Honor of Kings រហ័ស សុវត្ថិភាព តាមរយៈ @PuNha_KH (https://t.me/PuNha_KH)។"
-    />
-    <meta property="og:title" content="PuNha KH — @PuNha_KH | បញ្ចូលពេជ្រហ្គេមរហ័ស" />
-    <meta
-      property="og:description"
-      content="បញ្ចូលពេជ្រហ្គេម Mobile Legends, Free Fire, PUBG Mobile និង Honor of Kings រហ័ស 24/7 តាមរយៈ @PuNha_KH។"
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#0B0F17] text-[#F1F5F9] antialiased selection:bg-[#229ED9]/30 selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PuNha KH - សេវាកម្មបញ្ចូលពេជ្រហ្គេម">
+  <title>PuNha KH — Game Top Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:'Kantumruy Pro',system-ui,sans-serif;background:#070b14;color:#f1f5f9}
+    .tabular-nums{font-variant-numeric:tabular-nums}
+    button:focus-visible,input:focus-visible{outline:2px solid #34d399;outline-offset:2px}
+    .game-card[aria-pressed="true"],.pkg-card[aria-pressed="true"]{border-color:#34d399;background:#064e3b55;box-shadow:0 0 0 1px #34d399}
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+<header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#070B14]/95 backdrop-blur">
+  <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-extrabold text-lg">PK</div>
+      <div><div class="font-bold text-white">PuNha KH</div><div class="text-xs text-emerald-400">@PuNha_KH • 24/7</div></div>
+    </div>
+    <div class="flex gap-2">
+      <button id="btnOrders" class="px-3 py-2 rounded-lg border border-slate-700 bg-slate-900 text-xs">ប្រវត្តិ (<span id="orderCount">0</span>)</button>
+      <button id="btnLang" class="px-3 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-xs font-bold text-emerald-300">EN</button>
+    </div>
+  </div>
+</header>
 
+<main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+  <section class="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-[#0C1322] to-emerald-950/30 p-5 sm:p-7">
+    <div class="inline-block px-3 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs mb-3" data-i18n="heroBadge">សេវាកម្មបញ្ចូលពេជ្រហ្គេម ២៤ ម៉ោង • តម្លៃសមរម្យ</div>
+    <h1 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="heroTitle">បញ្ចូលពេជ្រហ្គេមភ្លាមៗ ជាមួយ PuNha KH</h1>
+    <p class="text-sm text-slate-300 mt-2" data-i18n="heroSub">ជ្រើសរើសហ្គេម បញ្ចូលលេខ ID និងផ្ញើការបញ្ជាទិញទៅ Telegram។</p>
+  </section>
+
+  <section>
+    <h2 class="text-sm font-bold text-slate-400 mb-3" data-i18n="step1">១. ជ្រើសរើសហ្គេម</h2>
+    <div id="gameGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+  </section>
+
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="lg:col-span-8 space-y-5">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5 space-y-3">
+        <div class="flex justify-between gap-2"><h3 class="font-bold text-white" data-i18n="step2">២. បញ្ចូលគណនីហ្គេម</h3><span id="activeGameBadge" class="text-xs text-emerald-400"></span></div>
+        <div id="savedChipsWrap" class="hidden space-y-2"><div class="text-xs text-slate-400" data-i18n="savedIdsLabel">ID ដែលធ្លាប់ប្រើ៖</div><div id="savedChips" class="flex flex-wrap gap-2"></div></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div id="userIdCol" class="sm:col-span-2"><label id="userIdLabel" for="inputUserId" class="block text-xs text-slate-300 mb-1.5">User ID</label><input id="inputUserId" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter Player ID" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-white"></div>
+          <div id="zoneIdCol"><label for="inputZoneId" class="block text-xs text-slate-300 mb-1.5">Zone ID</label><input id="inputZoneId" type="text" inputmode="numeric" autocomplete="off" placeholder="Zone ID" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-3 text-sm text-white"></div>
+        </div>
+        <p id="idHint" class="text-xs text-slate-400"></p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-white" data-i18n="step3">៣. ជ្រើសរើសកញ្ចប់</h3>
+          <div class="flex gap-1.5 text-xs">
+            <button data-cat="all" class="cat-btn px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-bold">All</button>
+            <button data-cat="currency" class="cat-btn px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300">Diamonds / UC</button>
+            <button data-cat="pass" class="cat-btn px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300">Pass</button>
+          </div>
+        </div>
+        <div id="pkgGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+      </div>
+    </div>
+
+    <aside class="lg:col-span-4 rounded-2xl border border-slate-800 bg-slate-900/90 p-5 space-y-4 lg:sticky lg:top-20">
+      <h3 class="font-bold text-white border-b border-slate-800 pb-3" data-i18n="summaryTitle">សង្ខេបការបញ្ជាទិញ</h3>
+      <div class="space-y-3 text-sm">
+        <div class="flex justify-between gap-2"><span class="text-slate-400" data-i18n="lblGame">ហ្គេម</span><span id="sumGame" class="font-semibold text-right"></span></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-400" data-i18n="lblId">លេខ ID</span><span id="sumId" class="font-semibold text-right break-all">—</span></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-400" data-i18n="lblPkg">កញ្ចប់</span><span id="sumPkg" class="font-semibold text-emerald-300 text-right">—</span></div>
+      </div>
+      <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 flex justify-between items-center">
+        <span class="text-xs text-slate-400" data-i18n="lblTotal">សរុប</span>
+        <div class="text-right tabular-nums"><div id="sumUsd" class="text-2xl font-extrabold text-amber-400">$0.00</div><div id="sumKhr" class="text-xs text-slate-400">0 ៛</div></div>
+      </div>
+      <div id="formErr" class="hidden rounded-lg bg-rose-500/15 border border-rose-500/40 px-3 py-2 text-xs text-rose-200" role="alert"></div>
+      <button id="btnPayKhqr" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-extrabold text-sm" data-i18n="btnKhqr">មើលព័ត៌មានបង់ប្រាក់</button>
+      <button id="btnDirectTg" class="w-full py-3 rounded-xl border border-slate-700 bg-slate-800 text-slate-100 font-semibold text-xs" data-i18n="btnTg">បញ្ជាទិញតាម Telegram @PuNha_KH</button>
+      <div class="text-[11px] text-slate-400 text-center">Bakong ID: <span class="text-slate-200 font-semibold">ven_panha@bkrt</span></div>
+    </aside>
+  </section>
+</main>
+
+<footer class="border-t border-slate-800 py-5 px-4 text-center text-xs text-slate-400">
+  <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between gap-2"><span>© 2026 PuNha KH • @PuNha_KH</span><a href="https://t.me/PuNha_KH" target="_blank" rel="noopener noreferrer" class="text-emerald-400">Telegram: @PuNha_KH</a></div>
+</footer>
+
+<div id="paymentModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+  <div class="w-full max-w-sm rounded-2xl border border-slate-700 bg-slate-900 p-5 space-y-4">
+    <div class="flex justify-between items-center"><div><div class="text-xs font-bold text-emerald-400">PAYMENT DETAILS</div><div id="modalOrderId" class="font-bold text-white text-sm"></div></div><button id="btnClosePayment" class="w-9 h-9 rounded-lg bg-slate-800">✕</button></div>
+    <div class="rounded-xl bg-white text-slate-900 p-4 text-center space-y-2">
+      <div class="font-bold">PuNha KH • Bakong</div>
+      <div class="text-xs text-slate-600">Bakong Account ID</div>
+      <div class="text-lg font-extrabold break-all">ven_panha@bkrt</div>
+      <div id="modalAmount" class="text-xl font-extrabold"></div>
+      <button id="btnCopyBakong" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-bold">ចម្លង Bakong ID</button>
+    </div>
+    <p class="text-xs text-amber-200 bg-amber-500/10 border border-amber-500/30 rounded-lg p-3">ចំណាំ៖ នេះមិនមែនជា QR KHQR ទូទាត់ប្រាក់ពិតទេ។ សូមបង់តាម Bakong ដោយប្រើគណនីខាងលើ ហើយផ្ញើព័ត៌មាន/បង្កាន់ដៃទៅ Telegram ដើម្បីឱ្យអ្នកលក់បញ្ជាក់។</p>
+    <a id="modalTgLink" href="#" target="_blank" rel="noopener noreferrer" class="block text-center py-3 rounded-xl bg-sky-500 text-slate-950 font-extrabold text-sm">ផ្ញើការបញ្ជាទិញទៅ Telegram</a>
+  </div>
+</div>
+
+<div id="historyModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+  <div class="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-5 space-y-4 max-h-[85vh] flex flex-col">
+    <div class="flex justify-between items-center border-b border-slate-800 pb-3"><h3 class="font-bold text-white" data-i18n="historyTitle">ប្រវត្តិការបញ្ជាទិញ</h3><button id="btnCloseHistory" class="w-9 h-9 rounded-lg bg-slate-800">✕</button></div>
+    <div id="historyList" class="overflow-y-auto space-y-3 flex-1 text-sm"></div>
+    <button id="btnClearHistory" class="text-xs text-rose-300 border border-rose-500/30 rounded-lg py-2">លុបប្រវត្តិនៅលើឧបករណ៍នេះ</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+const KHQR_ACCOUNT='ven_panha@bkrt';
+const TELEGRAM_BASE='https://t.me/PuNha_KH';
+const EXCHANGE_RATE=4100;
+const STORAGE_IDS='punha_saved_ids_static_v1';
+const STORAGE_ORDERS='punha_orders_static_v1';
+
+const GAMES=[
+ {id:'mlbb',name:'Mobile Legends',publisher:'Moonton',emoji:'💎',requiresZone:true,idLabel:'User ID',idPlaceholder:'123456789',zonePlaceholder:'1234',hint:'ចុច Avatar ក្នុងហ្គេម ដើម្បីមើល User ID និង Zone ID',packages:[
+  {id:'mlbb-wp',label:'Weekly Diamond Pass',priceUsd:1.79,cat:'pass',note:'220 Diamonds'},{id:'mlbb-twilight',label:'Twilight Pass',priceUsd:8.99,cat:'pass',note:'Instant unlock'},{id:'mlbb-86',label:'86 Diamonds',bonus:'78 + 8',priceUsd:1.45,cat:'currency'},{id:'mlbb-172',label:'172 Diamonds',bonus:'156 + 16',priceUsd:2.85,cat:'currency'},{id:'mlbb-257',label:'257 Diamonds',bonus:'234 + 23',priceUsd:4.19,cat:'currency'},{id:'mlbb-344',label:'344 Diamonds',bonus:'312 + 32',priceUsd:5.59,cat:'currency'},{id:'mlbb-514',label:'514 Diamonds',bonus:'468 + 46',priceUsd:8.29,cat:'currency'},{id:'mlbb-706',label:'706 Diamonds',bonus:'625 + 81',priceUsd:11.2,cat:'currency'},{id:'mlbb-1050',label:'1,050 Diamonds',bonus:'937 + 113',priceUsd:16.5,cat:'currency'},{id:'mlbb-2195',label:'2,195 Diamonds',bonus:'1,860 + 335',priceUsd:32.9,cat:'currency'}]},
+ {id:'freefire',name:'Free Fire',publisher:'Garena',emoji:'🔥',requiresZone:false,idLabel:'Player UID',idPlaceholder:'1928374650',hint:'ចូល Profile ក្នុងហ្គេម ហើយចម្លងលេខ UID',packages:[
+  {id:'ff-weekly',label:'Weekly Membership',priceUsd:1.79,cat:'pass',note:'450 Diamonds'},{id:'ff-monthly',label:'Monthly Membership',priceUsd:8.49,cat:'pass',note:'2,600 Diamonds'},{id:'ff-100',label:'100 Diamonds',bonus:'100 + 10',priceUsd:.99,cat:'currency'},{id:'ff-310',label:'310 Diamonds',bonus:'310 + 31',priceUsd:2.89,cat:'currency'},{id:'ff-520',label:'520 Diamonds',bonus:'520 + 52',priceUsd:4.79,cat:'currency'},{id:'ff-1060',label:'1,060 Diamonds',bonus:'1,060 + 106',priceUsd:9.59,cat:'currency'},{id:'ff-2180',label:'2,180 Diamonds',bonus:'2,180 + 218',priceUsd:18.9,cat:'currency'},{id:'ff-5600',label:'5,600 Diamonds',bonus:'5,600 + 560',priceUsd:46.5,cat:'currency'}]},
+ {id:'pubg',name:'PUBG Mobile',publisher:'Krafton',emoji:'🎯',requiresZone:false,idLabel:'Character ID',idPlaceholder:'5142839012',hint:'បើក Profile ដើម្បីមើល Character ID',packages:[
+  {id:'pubg-60',label:'60 UC',priceUsd:.99,cat:'currency'},{id:'pubg-325',label:'325 UC',bonus:'300 + 25',priceUsd:4.89,cat:'currency'},{id:'pubg-660',label:'660 UC',bonus:'600 + 60',priceUsd:9.69,cat:'currency'},{id:'pubg-1800',label:'1,800 UC',bonus:'1,500 + 300',priceUsd:23.9,cat:'currency'},{id:'pubg-3850',label:'3,850 UC',bonus:'3,000 + 850',priceUsd:47.5,cat:'currency'},{id:'pubg-8100',label:'8,100 UC',bonus:'6,000 + 2,100',priceUsd:93.9,cat:'currency'}]},
+ {id:'hok',name:'Honor of Kings',publisher:'TiMi Studio',emoji:'👑',requiresZone:false,idLabel:'Player UID',idPlaceholder:'4029183746501',hint:'ចុច Avatar → Settings ដើម្បីចម្លង Player UID',packages:[
+  {id:'hok-wc',label:'Weekly Card',priceUsd:.99,cat:'pass',note:'Daily tokens'},{id:'hok-wc-plus',label:'Weekly Card Plus',priceUsd:2.89,cat:'pass',note:'Bonus tokens'},{id:'hok-80',label:'80 Tokens',priceUsd:.99,cat:'currency'},{id:'hok-240',label:'240 Tokens',priceUsd:2.89,cat:'currency'},{id:'hok-400',label:'400 Tokens',priceUsd:4.79,cat:'currency'},{id:'hok-800',label:'800 Tokens',bonus:'800 + 30',priceUsd:9.59,cat:'currency'},{id:'hok-1200',label:'1,200 Tokens',bonus:'1,200 + 45',priceUsd:14.3,cat:'currency'},{id:'hok-2400',label:'2,400 Tokens',bonus:'2,400 + 108',priceUsd:28.5,cat:'currency'}]}
+];
+const I18N={
+ km:{heroBadge:'សេវាកម្មបញ្ចូលពេជ្រហ្គេម ២៤ ម៉ោង • តម្លៃសមរម្យ',heroTitle:'បញ្ចូលពេជ្រហ្គេមភ្លាមៗ ជាមួយ PuNha KH',heroSub:'ជ្រើសរើសហ្គេម បញ្ចូលលេខ ID ហើយផ្ញើការបញ្ជាទិញទៅ Telegram។',step1:'១. ជ្រើសរើសហ្គេម',step2:'២. បញ្ចូលគណនីហ្គេម',step3:'៣. ជ្រើសរើសកញ្ចប់',savedIdsLabel:'ID ដែលធ្លាប់ប្រើ (ចុចដើម្បីបំពេញ)៖',summaryTitle:'សង្ខេបការបញ្ជាទិញ',lblGame:'ហ្គេម',lblId:'លេខ ID',lblPkg:'កញ្ចប់',lblTotal:'សរុប',btnKhqr:'មើលព័ត៌មានបង់ប្រាក់',btnTg:'បញ្ជាទិញផ្ទាល់តាម Telegram @PuNha_KH',historyTitle:'ប្រវត្តិការបញ្ជាទិញ',errId:'សូមបញ្ចូលលេខ ID ឱ្យបានត្រឹមត្រូវ។',errZone:'សូមបញ្ចូល Zone ID របស់ Mobile Legends។',errPkg:'សូមជ្រើសរើសកញ្ចប់ជាមុនសិន។',emptyHistory:'មិនទាន់មានប្រវត្តិការបញ្ជាទិញទេ។'},
+ en:{heroBadge:'24/7 Game Top-Up • Local Service',heroTitle:'Fast Game Top-Up with PuNha KH',heroSub:'Choose a game, enter your Player ID, and send your order through Telegram.',step1:'1. Select Game',step2:'2. Enter Game Account',step3:'3. Select Package',savedIdsLabel:'Previously used IDs (tap to fill):',summaryTitle:'Order Summary',lblGame:'Game',lblId:'Account ID',lblPkg:'Package',lblTotal:'Total',btnKhqr:'View Payment Details',btnTg:'Order directly on Telegram @PuNha_KH',historyTitle:'Order History',errId:'Please enter a valid Player ID.',errZone:'Please enter your Mobile Legends Zone ID.',errPkg:'Please select a package first.',emptyHistory:'No order history yet.'}
+};
+let lang='km',activeGameId='mlbb',activeCat='all',selectedPkgId='mlbb-wp',currentOrder=null;
+const $=id=>document.getElementById(id);
+const currentGame=()=>GAMES.find(g=>g.id===activeGameId);
+const currentPackage=()=>currentGame().packages.find(p=>p.id===selectedPkgId);
+const moneyKhr=usd=>`${(Math.round(usd*EXCHANGE_RATE/100)*100).toLocaleString('en-US')} ៛`;
+function safeRead(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return[]}}
+function safeWrite(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+function getOrders(){return safeRead(STORAGE_ORDERS)}
+function saveOrder(order){const list=getOrders();list.unshift(order);safeWrite(STORAGE_ORDERS,list.slice(0,30));updateOrderCount()}
+function updateOrderCount(){$('orderCount').textContent=getOrders().length}
+function savePlayerId(gameId,userId,zoneId){const list=safeRead(STORAGE_IDS).filter(x=>!(x.gameId===gameId&&x.userId===userId&&(x.zoneId||'')===(zoneId||'')));list.unshift({gameId,userId,zoneId:zoneId||''});safeWrite(STORAGE_IDS,list.slice(0,12))}
+function applyLanguage(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(I18N[lang][key])el.textContent=I18N[lang][key]});$('btnLang').textContent=lang==='km'?'EN':'ខ្មែរ';renderGameInfo();renderSummary()}
+function renderGames(){$('gameGrid').innerHTML=GAMES.map(g=>`<button type="button" class="game-card rounded-xl border border-slate-700 bg-slate-900 p-4 text-left transition" data-game="${g.id}" aria-pressed="${g.id===activeGameId}"><div class="text-3xl mb-2">${g.emoji}</div><div class="font-bold text-sm text-white">${g.name}</div><div class="text-xs text-slate-400">${g.publisher}</div></button>`).join('');$('gameGrid').querySelectorAll('[data-game]').forEach(btn=>btn.addEventListener('click',()=>{activeGameId=btn.dataset.game;selectedPkgId=currentGame().packages[0].id;renderGames();renderGameInfo();renderPackages();renderSummary();renderSavedIds()}))}
+function renderGameInfo(){const g=currentGame();$('activeGameBadge').textContent=g.name;$('userIdLabel').textContent=g.idLabel;$('inputUserId').placeholder=g.idPlaceholder;$('inputZoneId').placeholder=g.zonePlaceholder||'Zone ID';$('zoneIdCol').classList.toggle('hidden',!g.requiresZone);$('idHint').textContent=lang==='km'?g.hint:(g.id==='mlbb'?'Tap your in-game Avatar to find User ID and Zone ID.':'Open your in-game profile to find your Player ID.')}
+function renderPackages(){const g=currentGame();const list=g.packages.filter(p=>activeCat==='all'||p.cat===activeCat);$('pkgGrid').innerHTML=list.map(p=>`<button type="button" class="pkg-card rounded-xl border border-slate-700 bg-slate-950 p-3 text-left transition" data-pkg="${p.id}" aria-pressed="${p.id===selectedPkgId}"><div class="font-bold text-sm text-white">${p.label}</div>${p.bonus?`<div class="text-xs text-emerald-300 mt-1">Bonus ${p.bonus}</div>`:''}${p.note?`<div class="text-xs text-slate-400 mt-1">${p.note}</div>`:''}<div class="text-lg font-extrabold text-amber-400 mt-2">$${p.priceUsd.toFixed(2)}</div></button>`).join('');$('pkgGrid').querySelectorAll('[data-pkg]').forEach(btn=>btn.addEventListener('click',()=>{selectedPkgId=btn.dataset.pkg;renderPackages();renderSummary()}))}
+function renderSummary(){const g=currentGame(),p=currentPackage();const uid=$('inputUserId')?.value.trim()||'',zone=$('inputZoneId')?.value.trim()||'';$('sumGame').textContent=g.name;$('sumId').textContent=uid?(g.requiresZone?`${uid} (${zone||'—'})`:uid):'—';$('sumPkg').textContent=p?p.label:'—';$('sumUsd').textContent=p?`$${p.priceUsd.toFixed(2)}`:'$0.00';$('sumKhr').textContent=p?`${(Math.round(p.priceUsd*EXCHANGE_RATE/100)*100).toLocaleString('en-US')} ៛`:'0 ៛'}
+function renderSavedIds(){const items=safeRead(STORAGE_IDS).filter(x=>x.gameId===activeGameId);$('savedChipsWrap').classList.toggle('hidden',!items.length);$('savedChips').innerHTML=items.map(x=>`<button type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-200 border border-slate-700" data-user="${encodeURIComponent(x.userId)}" data-zone="${encodeURIComponent(x.zoneId||'')}">${x.userId}${x.zoneId?' / '+x.zoneId:''}</button>`).join('');$('savedChips').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$('inputUserId').value=decodeURIComponent(b.dataset.user);$('inputZoneId').value=decodeURIComponent(b.dataset.zone);renderSummary()}))}
+function validateOrder(){const g=currentGame(),p=currentPackage(),uid=$('inputUserId').value.trim(),zone=$('inputZoneId').value.trim();const msg=I18N[lang];if(!/^[0-9]{4,20}$/.test(uid))return{error:msg.errId};if(g.requiresZone&&!/^[0-9]{1,8}$/.test(zone))return{error:msg.errZone};if(!p)return{error:msg.errPkg};return{g,p,uid,zone}}
+function makeOrder(){const v=validateOrder();$('formErr').classList.add('hidden');if(v.error){$('formErr').textContent=v.error;$('formErr').classList.remove('hidden');return null}savePlayerId(v.g.id,v.uid,v.zone);const order={id:'PK'+Date.now().toString().slice(-8),date:new Date().toLocaleString(),game:v.g.name,gameId:v.g.id,userId:v.uid,zoneId:v.zone,package:v.p.label,priceUsd:v.p.priceUsd,priceKhr:Math.round(v.p.priceUsd*EXCHANGE_RATE/100)*100,status:'Pending'};saveOrder(order);renderSavedIds();currentOrder=order;return order}
+function orderMessage(o){return `សួស្តី PuNha KH! ខ្ញុំចង់បញ្ជាទិញ៖%0AOrder: ${o.id}%0AGame: ${encodeURIComponent(o.game)}%0APlayer ID: ${o.userId}%0AZone ID: ${o.zoneId||'-'}%0APackage: ${encodeURIComponent(o.package)}%0APrice: $${o.priceUsd.toFixed(2)} / ${o.priceKhr.toLocaleString('en-US')}៛%0Aសូមជួយពិនិត្យការបញ្ជាទិញរបស់ខ្ញុំ។`}
+function openPayment(){const o=makeOrder();if(!o)return;$('modalOrderId').textContent=o.id;$('modalAmount').textContent=`$${o.priceUsd.toFixed(2)} • ${o.priceKhr.toLocaleString('en-US')} ៛`;$('modalTgLink').href=`${TELEGRAM_BASE}?text=${orderMessage(o)}`;$('paymentModal').classList.remove('hidden')}
+function openTelegramOrder(){const o=makeOrder();if(!o)return;window.open(`${TELEGRAM_BASE}?text=${orderMessage(o)}`,'_blank','noopener')}
+function renderHistory(){const list=getOrders();$('historyList').innerHTML=list.length?list.map(o=>`<article class="rounded-xl border border-slate-700 bg-slate-950 p-3 space-y-1"><div class="flex justify-between gap-2"><strong class="text-white">${o.game}</strong><span class="text-amber-300 font-bold">$${Number(o.priceUsd).toFixed(2)}</span></div><div class="text-xs text-slate-400">${o.package}</div><div class="text-xs text-slate-300">ID: ${o.userId}${o.zoneId?' / '+o.zoneId:''}</div><div class="text-[11px] text-slate-500">${o.id} • ${o.date}</div></article>`).join(''):`<p class="text-slate-400 text-center py-8">${I18N[lang].emptyHistory}</p>`}
+$('btnLang').addEventListener('click',()=>{lang=lang==='km'?'en':'km';applyLanguage()});
+document.querySelectorAll('.cat-btn').forEach(b=>b.addEventListener('click',()=>{activeCat=b.dataset.cat;document.querySelectorAll('.cat-btn').forEach(x=>{x.className='cat-btn px-2.5 py-1.5 rounded-lg '+(x===b?'bg-emerald-500 text-slate-950 font-bold':'bg-slate-800 text-slate-300')});renderPackages()}));
+$('inputUserId').addEventListener('input',renderSummary);$('inputZoneId').addEventListener('input',renderSummary);
+$('btnPayKhqr').addEventListener('click',openPayment);$('btnDirectTg').addEventListener('click',openTelegramOrder);
+$('btnClosePayment').addEventListener('click',()=>$('paymentModal').classList.add('hidden'));
+$('paymentModal').addEventListener('click',e=>{if(e.target===$('paymentModal'))$('paymentModal').classList.add('hidden')});
+$('btnCopyBakong').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(KHQR_ACCOUNT);$('btnCopyBakong').textContent='បានចម្លងហើយ'}catch{$('btnCopyBakong').textContent=KHQR_ACCOUNT}});
+$('btnOrders').addEventListener('click',()=>{renderHistory();$('historyModal').classList.remove('hidden')});
+$('btnCloseHistory').addEventListener('click',()=>$('historyModal').classList.add('hidden'));
+$('historyModal').addEventListener('click',e=>{if(e.target===$('historyModal'))$('historyModal').classList.add('hidden')});
+$('btnClearHistory').addEventListener('click',()=>{if(confirm('តើអ្នកប្រាកដថាចង់លុបប្រវត្តិនេះមែនទេ?')){safeWrite(STORAGE_ORDERS,[]);updateOrderCount();renderHistory()}});
+renderGames();renderGameInfo();renderPackages();renderSummary();renderSavedIds();updateOrderCount();applyLanguage();
+</script>
+</body>
+</html>
